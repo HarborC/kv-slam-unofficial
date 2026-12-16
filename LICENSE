@@ -1,0 +1,13 @@
+kv-slam-unofficial, Copyright (c) 2026 HarborC
+
+This repository is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International license (CC BY-NC-SA 4.0), because it contains code derived from MASt3R-SLAM and CroCo,
+which use that license.
+
+A summary of the license:
+    https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+The full license:
+    https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+Parts of the code come from other projects and keep their own licenses. See THIRD_PARTY.md.

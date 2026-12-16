@@ -1,0 +1,50 @@
+# Parameters of the paper (arXiv:2612.00050, Sec. 3 and Suppl. B.2). These are also the defaults
+# of KVSLAMConfig; kv_slam/config.py describes each of them and lists the remaining ones.
+model_id: yyfz233/Pi3X
+pixel_budget: 94864 # 308^2
+normalize_scene_scale: true # not in the paper, see README
+
+init_keyframes: 6
+
+# Pointmap matching (MASt3R-SLAM defaults)
+match_max_iter: 10
+match_dist_thresh: 0.1
+
+# Geometric support test
+tau_conf: 0.10
+tau_strong: 0.42
+tau_cov: 0.80
+tau_pair: 0.25
+
+# Historical support view selection
+use_support_selection: true
+k_budget: 16
+n_pool: 32
+r_sp: 5.0
+min_cand_coverage: 0.03
+tau_sel: 0.95
+
+enable_map_reuse: true
+
+# Pointmap fusion
+fusion_depth_rel_thresh: 0.20
+fusion_ray_angle_deg: 5.0
+
+# Loop closure
+enable_loop_closure: true
+salad_top_k: 3
+tau_ret: 1.0
+tau_loop: 0.10
+
+# Pose graph
+n_opt: 32
+huber_k: 1.345
+prior_pose_sigma: 1.0e-4
+prior_beta_sigma: 0.05
+mapping_rot_sigma: 0.02
+mapping_trans_sigma: 0.05
+mapping_scale_sigma: 0.02
+loop_rot_sigma: 0.02
+loop_trans_sigma: 0.05
+loop_scale_sigma: 0.02
+lm_max_iterations: 100

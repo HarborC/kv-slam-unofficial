@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kv-slam-unofficial"
+version = "0.1.0"
+description = "Unofficial PyTorch implementation of KV-SLAM (arXiv:2612.00050)"
+readme = "README.md"
+license = "CC-BY-NC-SA-4.0"
+license-files = ["LICENSE", "THIRD_PARTY.md", "third_party_licenses/*"]
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.5",
+    "torchvision",
+    "numpy",
+    "scipy",
+    "opencv-python",
+    "pyyaml",
+    "tqdm",
+    "gtsam>=4.3",
+    "evo",
+    "plyfile",
+    "huggingface_hub",
+    "safetensors",
+    # imported by the SALAD model that torch.hub downloads
+    "pytorch-lightning",
+    "pytorch-metric-learning",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+include = ["kv_slam*"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["kv_slam/pi3"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["B905", "B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
